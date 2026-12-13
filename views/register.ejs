@@ -1,0 +1,47 @@
+<%- include('header'); %>
+<%- include('nav'); %>
+<main>
+<h3>
+    Sign Up
+</h3>
+<% if (errors && errors.form) { %>
+    <p id="form-error" class="field-error" role="alert"><%= errors.form %></p>
+<% } %>
+<form action="/register" method="POST">
+    <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username"
+               required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}"
+               aria-describedby="username-hint<%= errors && errors.username ? ' username-error' : '' %>"
+               aria-invalid="<%= errors && errors.username ? 'true' : 'false' %>"
+               value="<%= formData && formData.username ? formData.username : '' %>">
+        <small id="username-hint" class="field-hint">3–20 characters; use letters, numbers, or underscores.</small>
+        <% if (errors && errors.username) { %>
+            <small id="username-error" class="field-error" role="alert"><%= errors.username %></small>
+        <% } %>
+    </div>
+    <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password"
+               required minlength="12" maxlength="128"
+               pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,128}"
+               aria-describedby="password-hint<%= errors && errors.password ? ' password-error' : '' %>"
+               aria-invalid="<%= errors && errors.password ? 'true' : 'false' %>">
+        <small id="password-hint" class="field-hint">12–128 characters, including uppercase and lowercase letters, a number, and a symbol.</small>
+        <% if (errors && errors.password) { %>
+            <small id="password-error" class="field-error" role="alert"><%= errors.password %></small>
+        <% } %>
+    </div>
+    <div class="field">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" autocomplete="email"
+               value="<%= formData && formData.email ? formData.email : '' %>">
+    </div>
+    <div class="field">
+        <label for="phone">Phone</label>
+        <input type="text" name="phone" id="phone" autocomplete="tel"
+               value="<%= formData && formData.phone ? formData.phone : '' %>">
+    </div>
+    <button class="btn btn-success">Submit</button>
+</form>
+</main>
